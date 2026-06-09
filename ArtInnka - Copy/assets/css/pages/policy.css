@@ -1,0 +1,137 @@
+/* =========================================
+   POLICY PAGE CSS (Privacy & GDPR)
+   ========================================= */
+
+/* Плавно скролиране при цъкане на линк от менюто */
+html {
+    scroll-behavior: smooth;
+}
+
+.policy-page-wrapper {
+    background-color: #fbf9ff;
+    padding: 60px 0 100px 0;
+}
+
+.policy-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.policy-header h1 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--color-secondary); /* Лилав акцент */
+    margin-bottom: 15px;
+}
+
+.policy-header p {
+    color: #777;
+    font-size: 1.1rem;
+}
+
+.policy-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* --- Лепкаво Странично Меню (Sticky Sidebar) --- */
+.policy-sidebar {
+    flex: 0 0 280px;
+    position: sticky;
+    top: 100px; 
+    max-height: calc(100vh - 140px); 
+    overflow-y: auto; 
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    border: 1px solid #f5f5f5;
+}
+
+.policy-sidebar::-webkit-scrollbar { width: 5px; }
+.policy-sidebar::-webkit-scrollbar-track { background: transparent; margin: 15px 0; }
+.policy-sidebar::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 10px; }
+.policy-sidebar::-webkit-scrollbar-thumb:hover { background: var(--color-secondary); }
+
+.policy-sidebar h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.policy-sidebar ul { list-style: none; padding: 0; margin: 0; }
+.policy-sidebar ul li { margin-bottom: 8px; }
+
+.policy-sidebar ul li a {
+    color: #555; text-decoration: none; font-weight: 600;
+    font-size: 0.95rem; transition: all 0.3s ease;
+    display: block; padding: 10px 15px; border-radius: 16px; border: 1px solid transparent;
+}
+
+/* Ховър и Активен линк (ЛИЛАВ ФОН) */
+.policy-sidebar ul li a:hover {
+    background: rgba(147, 112, 219, 0.08); 
+    color: var(--color-secondary);
+    padding-left: 18px;
+}
+.policy-sidebar ul li a.active {
+    background: rgba(147, 112, 219, 0.08); 
+    color: var(--color-secondary);
+    padding-left: 18px;
+    border-color: #e6dff5;
+}
+
+/* --- Основен Текст --- */
+.policy-content {
+    flex: 1; background: #fff; padding: 50px;
+    border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    border: 1px solid #f5f5f5;
+}
+
+.policy-section { margin-bottom: 50px; scroll-margin-top: 120px; } 
+.policy-section:last-child { margin-bottom: 0; }
+
+.policy-section h2 {
+    font-family: var(--font-heading); font-size: 1.8rem;
+    color: var(--color-secondary); margin-bottom: 20px;
+    padding-bottom: 10px; border-bottom: 1px dashed #eee;
+}
+
+.policy-subsection { margin-top: 25px; margin-bottom: 15px; }
+.policy-subsection h4 { font-size: 1.15rem; color: var(--color-primary); margin-bottom: 10px; font-weight: 700; }
+
+.policy-section p, .policy-section li { font-size: 1.05rem; color: #555; line-height: 1.8; margin-bottom: 15px; }
+.policy-section ul, .policy-section ol { margin-left: 20px; margin-bottom: 20px; }
+.policy-section strong { color: #333; }
+
+/* ОРАНЖЕВИ ЛИНКОВЕ В ТЕКСТА */
+.policy-content a.orange-link { color: #D2691E; font-weight: 600; text-decoration: none; transition: all 0.2s ease; }
+.policy-content a.orange-link:hover { color: #943b00; text-decoration: underline; }
+
+/* =========================================
+   АДАПТИВНОСТ (ТАБЛЕТ И ТЕЛЕФОН)
+   ========================================= */
+@media (max-width: 1024px) {
+    .policy-container { flex-direction: row; align-items: flex-start; }
+    .policy-sidebar { flex: 0 0 220px; padding: 20px 15px; top: 10px; max-height: calc(130vh - 130px); }
+    .policy-content { padding: 30px 20px; width: calc(100% - 220px); box-sizing: border-box; }
+    
+    .policy-header h1 { font-size: 2.2rem; }
+    .policy-section h2 { font-size: 1.5rem; }
+    .policy-section p, .policy-section li { font-size: 0.95rem; line-height: 1.6; }
+    .policy-sidebar ul li a { font-size: 0.9rem; padding: 8px 12px; }
+}
+
+@media (max-width: 650px) {
+    .policy-container { flex-direction: column; }
+    .policy-sidebar { flex: auto; width: 100%; position: static; max-height: none; margin-bottom: 30px; box-sizing: border-box; }
+    .policy-content { padding: 25px 15px; width: 100%; box-sizing: border-box; }
+    
+    .policy-header h1 { font-size: 1.9rem; }
+    .policy-section h2 { font-size: 1.35rem; }
+    .policy-section p, .policy-section li { font-size: 0.9rem; line-height: 1.5; }
+}

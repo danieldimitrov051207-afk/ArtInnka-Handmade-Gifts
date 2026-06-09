@@ -1,0 +1,140 @@
+/* =========================================
+   MY ORDERS CSS (profile.css)
+   ========================================= */
+.profile-page { padding: 40px 0 100px; background: #fdfcff; min-height: 65vh; }
+
+.page-title { font-family: var(--font-heading); font-size: 2.8rem; margin-bottom: 50px; color: #1a2b3c; }
+.text-center { text-align: center; }
+
+/* ПРАЗНА СТРАНИЦА КАТО ТОРБИЧКАТА */
+.empty-cart-state { text-align: center; padding: 80px 20px; border-radius: 24px; max-width: 600px; margin: 0 auto; border: 2px dashed #d1c4e9; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,0.02); }
+.empty-icon-wrapper { margin: 0 auto 20px; color: #d1c4e9; font-size: 4.5rem; }
+.empty-cart-state h2 { font-family: var(--font-heading); font-size: 1.8rem; color: #1a2b3c; margin-bottom: 10px; }
+.empty-cart-state p { color: #888; font-size: 1.1rem; margin-bottom: 30px; }
+.btn-empty-cart { display: inline-block; padding: 14px 40px; font-size: 1.05rem; font-weight: 700; border-radius: 25px; background: var(--color-primary); color: #fff; text-decoration: none; transition: 0.3s; box-shadow: 0 8px 20px rgba(0,139,139,0.2); text-transform: uppercase; letter-spacing: 0.5px; }
+.btn-empty-cart:hover { background: #007373; transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,139,139,0.3); }
+
+/* ХОРИЗОНТАЛЕН СПИСЪК С ПОРЪЧКИ */
+.orders-list-wrapper { display: flex; flex-direction: column; gap: 20px; max-width: 1000px; margin: 0 auto; }
+
+.order-row-card { position: relative; background: #ffffff; border-radius: 24px; padding: 25px 35px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 35px rgba(0,0,0,0.03); border: 1px dashed #d1c4e9; transition: 0.3s; gap: 20px; }
+.order-row-card:hover { box-shadow: 0 15px 45px rgba(0,0,0,0.06); border-color: #d1c4e9; transform: translateY(-3px);}
+
+.order-row-card.cancelled-order { opacity: 0.5; filter: grayscale(100%); background: #fdfcff; }
+
+.or-col { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.or-meta { flex-direction: column; align-items: flex-start; gap: 6px; width: 140px; }
+.or-id { font-family: var(--font-heading); font-weight: 900; color: #1a2b3c; font-size: 1.3rem; }
+.or-date { font-size: 0.85rem; color: var(--color-secondary); font-weight: 600; opacity: 0.8; }
+
+.or-status { width: 140px; justify-content: flex-start; }
+.status-badge { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; display: flex; align-items: center; gap: 6px; }
+
+.or-courier { width: 160px; justify-content: flex-start; font-family: var(--font-body); }
+.or-label { color: #888; font-size: 0.95rem; font-weight: 400; margin-right: 2px; }
+.or-value { color: #2c3e50; font-weight: 400; font-size: 1.05rem; }
+
+/* СУМА С ЛЕВА */
+.or-total { width: 140px; justify-content: flex-start; }
+.or-price-wrapper { display: flex; flex-direction: column; align-items: flex-start; }
+.or-price { font-size: 1.3rem; font-weight: 900; color: var(--color-primary); line-height: 1; }
+.or-price-bgn { font-size: 0.85rem; color: #999; font-weight: 600; display: block; margin-top: 4px; }
+
+.or-action { width: 140px; justify-content: flex-end; }
+.btn-outline-primary { background: #fff; border: 1px solid var(--color-primary); padding: 10px 24px; border-radius: 25px; color: var(--color-primary); font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; width: 100%; justify-content: center; }
+.btn-outline-primary:hover { background: var(--color-primary); color: #fff; box-shadow: 0 5px 15px rgba(0,139,139,0.2); }
+
+@media (max-width: 992px) {
+    .order-row-card { flex-direction: column; align-items: stretch; gap: 15px; border-radius: 20px; padding: 25px; }
+    .or-col { width: 100%; justify-content: space-between; border-bottom: 1px dashed #eee; padding-bottom: 12px; }
+    .or-col:last-child { border-bottom: none; padding-bottom: 0; }
+    .or-meta { flex-direction: row; align-items: center; }
+    .or-price-wrapper { align-items: flex-end; }
+}
+
+
+/* =========================================
+   МОДАЛ ДЕТАЙЛИ
+   ========================================= */
+.custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 99999; display: none; align-items: center; justify-content: center; opacity: 0; transition: 0.3s ease; }
+.custom-modal-overlay.show { display: flex; opacity: 1; }
+.custom-modal-box { background: #fff; border-radius: 24px; width: 90%; max-width: 750px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); transform: scale(0.95); transition: 0.3s ease; display: flex; flex-direction: column; max-height: 90vh; overflow: hidden; position: relative; }
+.custom-modal-overlay.show .custom-modal-box { transform: scale(1); }
+
+.edit-modal-header { padding: 25px 35px 20px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; flex-shrink: 0; }
+.edit-modal-header h3 { margin: 0; font-family: var(--font-heading); font-size: 1.8rem; color: var(--color-primary); display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.header-order-id { color: #aaa; font-weight: 400; font-size: 1.4rem; }
+
+.close-modal-btn { position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.05); border: none; font-size: 1.1rem; color: #888; cursor: pointer; transition: 0.3s; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; z-index: 10; }
+.close-modal-btn:hover { background: #e74c3c; color: #fff; transform: rotate(90deg) scale(1.05); }
+
+.order-details-content { padding: 35px; overflow-y: auto; flex: 1; }
+.order-details-content::-webkit-scrollbar { width: 6px; }
+.order-details-content::-webkit-scrollbar-thumb { background: #d1c4e9; border-radius: 10px; }
+
+.modal-status-banner { padding: 15px; border-radius: 12px; text-align: center; margin-bottom: 30px; font-size: 1.15rem; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 8px; }
+
+/* ДОСТАВКА В МОДАЛА */
+.modal-delivery-card { background: transparent; padding: 0; border: none; box-shadow: none; margin-bottom: 30px; }
+.mdc-header { margin: 0 0 15px 0; color: #1a2b3c; font-size: 1.3rem; font-family: var(--font-heading); display: flex; align-items: center; gap: 10px; }
+
+.delivery-info-compact { display: flex; flex-direction: column; }
+.di-item { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dotted #ccc; padding: 12px 0; }
+.di-item:last-child { border-bottom: none; }
+.di-label { font-size: 0.85rem; color: #888; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+.di-val { font-size: 1rem; color: #333; font-weight: 700; text-align: right; line-height: 1.4; }
+.text-right { text-align: right; }
+
+.delivery-global-note { margin-top: 15px; padding: 15px 20px; background: #fffcf0; border-left: 4px solid #e67e22; border-radius: 8px; }
+.note-label { display: block; font-weight: 800; color: #e67e22; font-size: 0.95rem; margin-bottom: 6px; }
+.note-text-content { margin: 0; font-size: 1rem; color: #555; }
+
+.items-heading { margin: 0 0 20px 0; color: #1a2b3c; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px; font-size: 1.6rem; font-family: var(--font-heading); }
+
+/* ПРОДУКТИ В МОДАЛА */
+.modal-items-list { display: flex; flex-direction: column; gap: 20px; }
+
+.modal-product-card { background: #fff; border-radius: 20px; padding: 20px; display: flex; gap: 30px; border: 1px solid rgba(0,0,0,0.03); box-shadow: 0 5px 25px rgba(0,0,0,0.02); align-items: stretch; margin-bottom: 20px; }
+
+.cart-item-left { display: flex; flex-direction: column; align-items: center; gap: 15px; flex-shrink: 0; width: 130px; }
+.cart-item-image { position: relative; width: 100%; }
+.cart-item-image img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.mini-qty-badge { position: absolute; top: -10px; right: -10px; background: #e67e22; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 900; border: 2px solid #fff; box-shadow: 0 3px 8px rgba(230,126,34,0.3); }
+.price-under-img { text-align: center; }
+.eur-price { display: block; font-size: 1.4rem; font-weight: 900; color: var(--color-primary); line-height: 1; }
+.bgn-price { font-size: 0.95rem; color: #999; font-weight: 600; margin-top: 5px; display: block; }
+
+.cart-item-right { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }
+.dpc-cat-label { font-size: 0.8rem; color: var(--color-secondary); font-weight: 800; letter-spacing: 1px; display: block; margin-bottom: 5px; text-transform: uppercase; }
+.cart-item-title { font-family: var(--font-heading); font-size: 1.5rem; margin: 0 0 15px 0; color: #1a2b3c; line-height: 1.2; }
+
+.cart-item-options-box.modal-options-box { background: #faf8fc; padding: 20px; border-radius: 16px; border: 2px dashed #f0ecf9; display: flex; flex-direction: column; gap: 12px; min-width: 0; box-shadow: inset 0 2px 10px rgba(0,0,0,0.01); margin: 0; }
+
+.cart-tags-container { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.cart-tag { display: inline-block; background: #fff; color: #555; padding: 8px 16px; border-radius: 30px; font-size: 0.9rem; border: 1px solid #e6e0f5; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+.cart-tag strong { color: var(--color-primary); font-weight: 700; }
+
+.cart-customer-note { display: flex; flex-direction: column; gap: 5px; background: #fff; padding: 12px 15px; border-radius: 12px; border-left: 3px solid var(--color-secondary); box-shadow: 0 2px 5px rgba(0,0,0,0.02); margin-bottom: 0; }
+.note-header { font-size: 0.9rem; font-weight: bold; color: var(--color-secondary); display: flex; align-items: center; gap: 6px; }
+.note-text { margin: 0; font-size: 0.95rem; color: #666; font-style: italic; line-height: 1.5; word-break: break-word; }
+.text-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.btn-expand-note { background: none; border: none; color: #D2691E; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: none; padding: 0; margin-top: 5px; text-decoration: none; align-self: flex-start; transition: 0.2s; }
+.btn-expand-note:hover { color: #943b00; text-decoration: underline; }
+
+/* ОБЩА СУМА В МОДАЛА */
+.modal-total-price { margin-top: 30px; padding-top: 25px; border-top: 1px dashed #ccc; display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; color: #555; }
+.mt-price-wrapper { display: flex; flex-direction: column; align-items: flex-end; }
+.modal-total-price strong { font-size: 2.4rem; color: var(--color-primary); font-weight: 900; line-height: 1; }
+.mt-bgn-price { font-size: 1.1rem; color: #888; font-weight: 600; margin-top: 4px; }
+
+@media (max-width: 768px) {
+    .modal-product-card { flex-direction: column; padding: 20px; align-items: stretch; }
+    .cart-item-left { width: 100%; flex-direction: row; align-items: center; justify-content: flex-start; gap: 15px; }
+    .cart-item-image { width: 100px; }
+    .cart-item-image img { width: 100px; height: 130px; }
+    .cart-item-right { width: 100%; }
+    .cart-item-title { font-size: 1.3rem; }
+    .cart-tags-container { align-items: center; }
+    .modal-total-price { flex-direction: column; gap: 10px; align-items: flex-end; }
+}

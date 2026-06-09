@@ -1,0 +1,142 @@
+/* =========================================
+   MAIN.CSS - ГЛОБАЛНИ СТИЛОВЕ
+   ========================================= */
+
+/* --- 1. ШРИФТОВЕ --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600;700&display=swap');
+
+/* --- 2. НАСТРОЙКИ (Цветове) --- */
+:root {
+    --color-bg: #fbf9ff;
+    --color-text: #37474F;
+    --color-primary: #008B8B;    /* Тюркоаз */
+    --color-secondary: #9370DB;  /* Лилаво */
+    --color-accent: #D2691E;     /* Оранжево */
+    --color-white: #ffffff;
+    
+    --font-heading: 'Playfair Display', serif; 
+    --font-body: 'Raleway', sans-serif;
+    
+    --container-width: 1200px;
+}
+
+/* --- 3. ОСНОВНА СТРУКТУРА --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+    font-family: var(--font-body);
+    background: #fbf9ff; 
+    color: var(--color-text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main { flex: 1; width: 100%; padding-bottom: 40px; }
+
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+/* --- 4. ГЛОБАЛНИ БУТОНИ --- */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.btn-primary { background-color: var(--color-primary); color: white; box-shadow: 0 4px 15px rgba(0, 139, 139, 0.2); }
+.btn-primary:hover { background-color: #006666; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 139, 139, 0.3); }
+
+.btn-secondary { background-color: var(--color-secondary); color: white; box-shadow: 0 4px 15px rgba(147, 112, 219, 0.2);}
+.btn-secondary:hover { background-color: #7b5cbd; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(147, 112, 219, 0.3);}
+html {
+    scroll-behavior: smooth;
+}
+/* =========================================
+   ГЛОБАЛНИ ХЛЕБНИ ТРОХИ (BREADCRUMBS)
+   ========================================= */
+.breadcrumbs-wrapper {
+    text-align: center;
+    margin: 30px 0 30px; /* Отстояние под банерите и над съдържанието */
+    width: 100%;
+}
+
+.site-breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #fff;
+    padding: 12px 25px;
+    border-radius: 50px; /* Заоблен, модерен дизайн */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Лека луксозна сянка */
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #888;
+}
+
+.site-breadcrumbs a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.site-breadcrumbs a i {
+    font-size: 0.95rem;
+    color: var(--color-primary); /* Иконката за къщичката в основен цвят */
+}
+
+.site-breadcrumbs a:hover {
+    color: var(--color-secondary);
+}
+
+.site-breadcrumbs a:hover i {
+    color: var(--color-secondary);
+}
+
+.site-breadcrumbs .separator {
+    font-size: 0.7rem;
+    color: #ccc;
+}
+
+.site-breadcrumbs .current {
+    color: var(--color-primary);
+    pointer-events: none; /* Да не може да се цъка, защото вече сме тук */
+}
+
+/* Ако ги слагаш на мобилен екран, да не се чупят грозно */
+@media (max-width: 600px) {
+    .site-breadcrumbs {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+}

@@ -1,0 +1,208 @@
+/* =========================================
+   EVENTS.CSS - Събития и Фестивали (Лукс)
+   ========================================= */
+
+.events-hero {
+    position: relative; padding: 230px 0 100px 0; background-color: #222;
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    border-radius: 0 0 35px 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); overflow: hidden;
+}
+.events-hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(210, 105, 30, 0.096) 0%, rgba(148, 112, 219, 0.151) 100%); z-index: 1;
+}
+.relative-z { position: relative; z-index: 2; }
+.events-main-title {  color: var(--color-secondary); font-size: 4.8rem; font-family: var(--font-heading); margin-bottom: 15px; text-shadow: 0 6px 18px rgba(0, 0, 0, 0.589);}
+.events-sub-title { color: var(--color-accent); font-size: 1.8rem; opacity: 0.95; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.493); font-weight: 600;}
+
+.events-intro { max-width: 800px; margin: 60px auto 80px auto; }
+.events-intro h2 { font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-primary); margin-bottom: 20px;}
+.events-intro p { font-size: 1.15rem; color: #555; line-height: 1.8;}
+
+/* --- ВРЕМЕВА ЛИНИЯ --- */
+.timeline-container { 
+    position: relative; max-width: 950px; margin: 0 auto; 
+    padding-bottom: 80px; padding-top: 50px; 
+}
+.timeline-line {
+    position: absolute; bottom: 0; left: -39px; width: 4px;
+    /* ГРАДИЕНТЪТ СЕ ИНЖЕКТИРА ДИНАМИЧНО ОТ JS! */
+    border-radius: 4px; opacity: 0.35;
+    transition: top 0.3s ease;
+}
+
+/* =========================================
+   НАЧАЛО И КРАЙ МАРКЕРИ
+   ========================================= */
+.timeline-marker {
+    position: absolute;
+    left: -1px;
+    padding: 9px 20px;
+    background: white;
+    border-radius: 30px;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+    display: flex; align-items: center; gap: 8px;
+    cursor: default;
+    transform: translateY(-50%);
+}
+.start-marker {
+    /* ЦВЕТЪТ СЕ ГЕНЕРИРА ОТ JS ЗА Dynamic Континуитет! */
+    color: var(--marker-color, var(--color-primary));
+    border: 2px solid var(--marker-color, var(--color-primary));
+}
+.end-marker {
+    top: 100%; 
+    color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+}
+
+.start-marker:hover, .start-marker.is-active {
+    background: var(--marker-color, var(--color-primary)); color: white;
+    transform: translateY(-50%) translateX(10px) scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.end-marker:hover, .end-marker.is-active {
+    background: var(--color-accent); color: white;
+    transform: translateY(-50%) translateX(10px) scale(1.1);
+    box-shadow: 0 8px 20px rgba(210, 105, 30, 0.3);
+}
+
+/* =========================================
+   ЖИВАТА ТОЧКА (JS)
+   ========================================= */
+.moving-dot {
+    position: absolute; left: -49px; width: 24px; height: 24px;
+    background: white; border-radius: 50%; z-index: 10;
+    border: 5px solid var(--dot-color, var(--color-primary));
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    transform: translateY(-50%); will-change: top;
+}
+.moving-dot.filled {
+    background: var(--dot-color);
+    transform: translateY(-50%) scale(1.3);
+    box-shadow: 0 0 15px var(--dot-color);
+}
+
+
+/* =========================================
+   КАРТИ ЗА СЪБИТИЯТА
+   ========================================= */
+.event-card-past { opacity: 0.55; filter: grayscale(50%); transition: 0.4s; }
+.event-card-past:hover { opacity: 1; filter: grayscale(0%); }
+
+.event-card {
+    background: white; border-radius: 30px; padding: 50px; 
+    margin-bottom: 150px; 
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06); border: 1px solid #fdfdfd;
+    position: relative; transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* АВТОМАТИЧЕН ХОВЪР (управляван от JS) */
+.event-card:hover, .event-card.is-active { 
+    transform: translateY(-5px); box-shadow: 0 25px 50px rgba(0,0,0,0.1); 
+}
+.event-card:hover .event-logo-wrap img, .event-card.is-active .event-logo-wrap img { 
+    transform: scale(1.05); 
+}
+
+/* =========================================
+   ГОРНА ЧАСТ
+   ========================================= */
+.event-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; border-bottom: 2px dashed #eee; padding-bottom: 35px; margin-bottom: 30px; }
+.event-heading { flex: 1; text-align: left; }
+.event-heading h3 { font-family: var(--font-heading); font-size: 2.4rem; color: var(--card-theme); margin-bottom: 20px;}
+.event-meta { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+.e-item { font-size: 1.15rem; color: #444; font-weight: 600; display: flex; align-items: center; gap: 12px;}
+.e-item i { color: var(--card-theme); font-size: 1.3rem; width: 22px; text-align: center; } 
+
+.status-wrapper { display: flex; gap: 12px; flex-wrap: wrap; }
+.status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; border-radius: 30px; letter-spacing: 1px; }
+.status-unconf { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.status-conf { background: #e6f4ea; color: #137333; border: 1px solid #ceead6; }
+.status-upcoming { background: #e8f0fe; color: #1967d2; border: 1px solid #d2e3fc; }
+.status-past { background: #fce8e6; color: #c5221f; border: 1px solid #fad2cf; }
+
+.event-logo-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #fdfdfd; padding: 15px; border-radius: 20px; border: 1px solid #f0f0f0; box-shadow: 0 10px 25px rgba(0,0,0,0.04); }
+.event-logo-wrap img { width: 100%; height: auto; object-fit: contain; display: block; transition: transform 0.4s ease; border-radius: 10px; }
+
+.logo-flora { width: 53%; } .logo-ruse { width: 35%; } .logo-kapana { width: 35%; }
+.logo-lyaskovets { width: 35%; } .logo-oreshak { width: 35%; } .logo-uzana { width: 35%; }
+.logo-pomorie { width: 35%; } .logo-bansko { width: 35%; } .logo-tsarevo { width: 35%; }
+.logo-troyan { width: 35%; } .logo-sz { width: 35%; }
+
+/* =========================================
+   ДОЛНА ЧАСТ
+   ========================================= */
+.event-bottom { width: 100%; text-align: left; }
+.event-bottom p { font-size: 1.15rem; color: #555; line-height: 1.8; margin-bottom: 30px; }
+
+.btn-outline { display: inline-block; padding: 12px 30px; border: 2px solid var(--card-theme); color: var(--card-theme); border-radius: 30px; font-weight: 600; text-decoration: none; transition: 0.3s; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+.btn-outline i { margin-left: 10px; transition: 0.3s; }
+.btn-outline:hover { background: var(--card-theme); color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.btn-outline:hover i { transform: translateX(6px); }
+
+/* =========================================
+   МЕДИЙНИ ЗАЯВКИ (ТАБЛЕТ И ТЕЛЕФОН)
+   ========================================= */
+
+/* ЗА ТАБЛЕТ (под 950px): Запазваме лентата, правим картите вертикални */
+@media (max-width: 950px) {
+    .events-hero { padding: 90px 0 70px 0; border-radius: 0 0 30px 30px; }
+    .events-main-title { font-size: 2.8rem; }
+    
+    /* Прибираме контейнера леко навътре */
+    .timeline-container { padding-left: 55px; padding-right: 15px; }
+    .timeline-line { left: 15px; }
+    .moving-dot { left: 5px; }
+    .timeline-dot-static { left: 7px; }
+    .timeline-marker { left: 35px; padding: 6px 15px; font-size: 0.75rem; } 
+    
+    .event-card { padding: 40px 30px; margin-bottom: 150px; border-radius: 25px; }
+    
+    /* Обръщаме в колона (Снимката да отиде отгоре) */
+    .event-top { flex-direction: column; gap: 30px; text-align: center; border-bottom: none; padding-bottom: 0; align-items: center; }
+    .event-heading { text-align: center; order: 2; width: 100%; }
+    
+    /* Логото става голямо и представително */
+    .event-logo-wrap { width: 100% !important; max-width: 400px; order: 1; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    
+    .event-meta { align-items: center; }
+    .status-wrapper { justify-content: center; }
+    
+    .event-bottom { text-align: center; border-top: 1px dashed #eee; padding-top: 25px; margin-top: 25px; }
+}
+
+/* ЗА МОБИЛЕН ТЕЛЕФОН (под 600px): Махаме лентата, оптимизираме за докосване */
+@media (max-width: 600px) {
+    .events-hero { padding: 70px 0 50px 0; border-radius: 0 0 25px 25px; }
+    .events-main-title { font-size: 2.2rem; }
+    .events-sub-title { font-size: 1rem; }
+    
+    /* Махаме линията изцяло, за да освободим място */
+    .timeline-container { padding-left: 15px; padding-right: 15px; padding-top: 20px; }
+    .timeline-line, .moving-dot, .timeline-dot-static, .timeline-marker { display: none !important; }
+    
+    .event-card { padding: 30px 20px; margin-bottom: 50px; border-radius: 20px; }
+    .event-heading h3 { font-size: 1.8rem; margin-bottom: 15px; }
+    
+    /* Логото заема цялата ширина на картата */
+    .event-logo-wrap { max-width: 100%; border-radius: 15px; padding: 10px; }
+    
+    .e-item { font-size: 1rem; }
+    .status-badge { font-size: 0.75rem; padding: 5px 12px; }
+    
+    .event-bottom p { font-size: 1.05rem; }
+    
+    /* Бутонът става на цял ред за лесно натискане с палец! */
+    .btn-outline { 
+        display: block; 
+        width: 100%; 
+        padding: 15px 20px; 
+        font-size: 0.95rem; 
+        box-sizing: border-box; 
+    }
+}

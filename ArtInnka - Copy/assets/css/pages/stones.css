@@ -1,0 +1,256 @@
+/* =========================================
+   STONES.CSS - МАГИЧЕСКА ЕНЦИКЛОПЕДИЯ
+   ========================================= */
+
+html { scroll-behavior: smooth; }
+
+.stones-hero {
+    position: relative;
+    padding: 300px 0 140px 0;
+    background-color: var(--color-bg);
+    background-size: cover;  
+    background-position: center center; 
+    background-repeat: no-repeat;
+    margin-bottom: 50px;
+    overflow: hidden;
+}
+
+.stones-hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(148, 112, 219, 0.315) 0%, rgba(0, 139, 139, 0.308) 100%);
+    z-index: 1;
+}
+
+.stones-hero::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(rgba(255,255,255,0.2) 2px, transparent 2px);
+    background-size: 30px 30px; opacity: 0.5; pointer-events: none; z-index: 1;
+}
+
+.stones-main-title { color: white; font-size: 3.2rem; font-family: var(--font-heading); margin-bottom: 10px; text-shadow: 0 4px 15px rgba(0,0,0,0.3);}
+.stones-sub-title { color: white; font-size: 1.25rem; opacity: 0.95; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.3);}
+.relative-z { position: relative; z-index: 2; }
+
+/* --- ОСНОВЕН ЛЕЙАУТ --- */
+.max-w-1500 { max-width: 1500px; margin: 0 auto; padding: 0 20px; }
+.page-layout { display: block; position: relative; } 
+.main-content { max-width: 1050px; margin: 0 auto; } 
+
+/* САЙДБАРЪТ Е ФИКСИРАН ПЛЪТНО ЗА ДЕСНИЯ РЪБ НА ЕКРАНА */
+.right-sidebar { 
+    position: fixed; 
+    right: 0; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    z-index: 999; 
+}
+
+.sticky-tabs-nav ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 15px;
+    align-items: flex-end; 
+}
+
+.tab-link {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 65px; 
+    padding: 25px 0; 
+    background: white;
+    border-radius: 20px 0 0 20px; 
+    text-decoration: none; color: #888;
+    box-shadow: -4px 4px 15px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+    border: 1px solid #eee; border-right: none;
+}
+
+.tab-link .icon-wrap {
+    font-size: 1.4rem; color: var(--color-primary);
+    margin-bottom: 12px; transition: 0.3s;
+}
+
+.tab-link .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: upright; 
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 2px;
+    text-transform: uppercase; color: #888;
+    transition: 0.3s;
+}
+
+/* АКТИВЕН ЕФЕКТ (Идентичен с Hover) */
+.tab-link:hover, .tab-link.active {
+    width: 85px; 
+    background: var(--color-primary); 
+    border-color: var(--color-primary);
+    box-shadow: -8px 8px 25px rgba(0, 139, 139, 0.3);
+}
+
+.tab-link:hover .icon-wrap, .tab-link.active .icon-wrap,
+.tab-link:hover .vertical-text, .tab-link.active .vertical-text {
+    color: white;
+}
+
+/* --- ДВИЖЕЩ СЕ БАНЕР (MARQUEE) И ОРИГИНАЛНИ ПОРТАЛИ --- */
+.marquee-container {
+    width: 100%; overflow: hidden; white-space: nowrap;
+    padding: 20px 0 40px 0; position: relative; margin-bottom: 30px;
+    cursor: grab;
+}
+.marquee-container:active { cursor: grabbing; }
+
+/* ТВОИТЕ ОРИГИНАЛНИ ГРАДИЕНТИ (ПОРТАЛИ) СА ТУК! */
+.marquee-container::before, .marquee-container::after {
+    content: ''; position: absolute; top: 0; width: 60px; height: 100%; z-index: 5; pointer-events: none;
+}
+.marquee-container::before { left: 0; background: linear-gradient(to right, var(--color-bg), transparent); }
+.marquee-container::after { right: 0; background: linear-gradient(to left, var(--color-bg), transparent); }
+
+.stones-marquee { max-width: 150%; }
+.fairies-marquee { max-width: 750px; margin: 0 auto; border-radius: 20px; }
+
+/* МАХНАТА Е CSS АНИМАЦИЯТА -> ЗА ДА РАБОТИ JS-A ПЕРФЕКТНО С ПОРТАЛИТЕ */
+.marquee-track { display: inline-flex; gap: 15px; }
+
+.nav-card {
+    flex: 0 0 auto; 
+    width: 115px; 
+    background: white; border-radius: 16px;
+    padding: 15px 8px; text-align: center; text-decoration: none; color: var(--color-text);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex; flex-direction: column; align-items: center; border: 2px solid transparent;
+    user-select: none; -webkit-user-drag: none;
+}
+.nav-card:hover { 
+    transform: translateY(-8px) scale(1.05); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+    border-color: var(--item-color); color: var(--item-color);
+}
+.nav-img-box { 
+    width: 60px; height: 60px; 
+    border-radius: 50%; overflow: hidden; margin-bottom: 12px; 
+    background: #f9f9f9; border: 3px solid #eee; transition: 0.3s;
+}
+.nav-img-box img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none;}
+.nav-card:hover .nav-img-box { border-color: var(--item-color); box-shadow: 0 0 15px var(--item-color); opacity: 0.8;}
+.nav-card span { font-size: 0.8rem; font-weight: 700; line-height: 1.3; white-space: normal; pointer-events: none;}
+
+/* --- ЗОДИИ --- */
+.stones-section-title { text-align: center; margin: 20px 0 40px 0; scroll-margin-top: 100px; }
+.stones-section-title h2 { font-size: 2.4rem; font-family: var(--font-heading); color: var(--color-text); }
+.title-line { width: 80px; height: 4px; background: var(--color-primary); margin: 10px auto; border-radius: 2px; }
+
+.zodiac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+.zodiac-card {
+    background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);
+    padding: 25px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.03); transition: 0.4s; text-align: center;
+}
+.zodiac-card:hover { 
+    background: white; border-color: var(--color-secondary); 
+    box-shadow: 0 15px 35px rgba(147, 112, 219, 0.15); transform: translateY(-5px);
+}
+.zodiac-card h3 { color: var(--color-primary); margin-bottom: 12px; font-size: 1.3rem; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 1px;}
+.zodiac-card p { font-size: 0.95rem; color: #555; line-height: 1.6; margin: 0; text-transform: capitalize;}
+
+.stones-divider { border: 0; height: 1px; background: linear-gradient(to right, transparent, #ddd, transparent); margin: 80px 0; }
+
+/* --- ЗИГ-ЗАГ СЕКЦИИ --- */
+.stones-row {
+    display: flex; align-items: center; gap: 70px; margin-bottom: 100px;
+    scroll-margin-top: 120px; 
+}
+.stones-row:nth-child(even) { flex-direction: row-reverse; }
+
+.stones-image { 
+    flex: 1; border-radius: 25px; 
+    aspect-ratio: 8 / 6.45; height: auto; 
+    display: flex; align-items: center; justify-content: center; position: relative;
+    background: #fff; overflow: hidden; 
+    box-shadow: 0 20px 40px -10px var(--accent), 0 10px 20px -5px rgba(0,0,0,0.05);
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
+}
+
+.glow-effect { display: none; } 
+
+.stones-image img { 
+    width: 100%; height: 100%; object-fit: cover; z-index: 2; position: relative;
+    transform: scale(1.06); transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1); 
+}
+
+.stones-row:hover .stones-image img { transform: scale(1.09); }
+.stones-row:hover .stones-image { box-shadow: 0 30px 50px -10px var(--accent), 0 15px 30px -5px rgba(0,0,0,0.1); }
+
+.stones-text { flex: 1; padding: 20px 0; }
+.item-title { font-family: var(--font-heading); font-size: 2.8rem; margin-bottom: 20px; color: var(--accent); }
+.item-desc { font-size: 1.15rem; color: #555; line-height: 1.8; margin-bottom: 40px;}
+
+.item-props { display: flex; flex-direction: column; gap: 15px; }
+.prop-box { 
+    display: flex; align-items: flex-start; gap: 18px; background: white; 
+    padding: 18px 25px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.04); 
+    border-left: 5px solid var(--accent); transition: 0.3s;
+}
+.prop-box:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.08); transform: translateX(8px); }
+.prop-box i { font-size: 1.6rem; color: var(--accent); margin-top: 2px;}
+.prop-box strong { display: block; font-size: 0.85rem; text-transform: uppercase; color: #a5a1b5; letter-spacing: 1px; margin-bottom: 4px;}
+.prop-box span { font-size: 1.05rem; color: var(--color-text); font-weight: 600;}
+
+
+/* --- МОБИЛНА ВЕРСИЯ: ТАБЛЕТ И ОБЪРНАТ ТЕЛЕФОН --- */
+@media (max-width: 1200px) {
+    .page-layout { flex-direction: column; }
+    .main-content { max-width: 100%; width: 100%; }
+    
+    .right-sidebar { 
+        position: sticky; 
+        top: 60px; /* Залепва под хедъра */
+        width: 100%; 
+        transform: none; 
+        margin: 0 0 40px 0; 
+        order: -1; 
+        z-index: 999;
+        background: rgba(253, 252, 255, 0);
+        padding: 15px 0;
+    }
+    
+    .sticky-tabs-nav ul { 
+        flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 15px; align-items: center; 
+    }
+    
+    .tab-link { 
+        width: auto; height: auto; flex-direction: row; 
+        border-radius: 30px; padding: 12px 25px; border: 1px solid #eee; 
+    }
+    .tab-link .icon-wrap { margin-bottom: 0; margin-right: 10px; font-size: 1.2rem; }
+    .tab-link .vertical-text { 
+        writing-mode: horizontal-tb; 
+        text-orientation: mixed; 
+        font-size: 1rem; 
+        letter-spacing: 1px; 
+        display: inline-block;
+    }
+    .tab-link:hover, .tab-link.active { width: auto; transform: translateY(-3px); }
+    
+    .stones-row, .stones-row:nth-child(even) { flex-direction: column; gap: 40px; margin-bottom: 80px;}
+    .stones-image { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 25px; } 
+    .item-title { font-size: 2.4rem; text-align: center;}
+    .item-desc { text-align: center; }
+    .stones-main-title { font-size: 2.2rem; }
+    .prop-box:hover { transform: none; }
+}
+
+/* --- МОБИЛНА ВЕРСИЯ: ТЕЛЕФОНИ (Под 768px) --- */
+@media (max-width: 768px) {
+    .sticky-tabs-nav ul { gap: 15px; }
+    
+    .tab-link { 
+        width: 55px; height: 55px; min-width: 55px; min-height: 55px; 
+        padding: 0;
+        flex-direction: row; justify-content: center; align-items: center;
+        border-radius: 50%; 
+    }
+    
+    .tab-link .icon-wrap { margin: 0; font-size: 1.4rem; }
+    .tab-link .vertical-text { display: none; }
+    
+    .tab-link:hover, .tab-link.active { width: 55px; height: 55px; transform: translateY(-3px); }
+}

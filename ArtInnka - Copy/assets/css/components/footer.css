@@ -1,0 +1,213 @@
+/* =========================================
+   FOOTER.CSS - Подреден и Професионален
+   ========================================= */
+
+/* 1. Основен контейнер - Тъмен фон */
+.site-footer {
+    background-color: #1a1a1a; /* Тъмно сиво/черно */
+    color: #e0e0e0;            /* Светъл текст */
+    padding-top: 60px;
+    padding-bottom: 0;
+    margin-top: auto;          /* Sticky footer */
+    border-top: 5px solid var(--color-primary); /* Тюркоазена лента */
+    font-size: 15px;
+}
+
+/* 2. Мрежа (Grid) - 4 Колони */
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 4 равни части */
+    gap: 11px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* 3. Лого (Ограничено по размер) */
+.footer-logo img {
+    width: 150px; /* Фиксирана ширина, за да не става огромно */
+    height: auto;
+    background-color: white; /* Бял фон зад логото, за да изпъква */
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* 4. Заглавия на колоните */
+.footer-col h3 {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #444; /* Тънка черта под заглавието */
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* 5. Текст под логото */
+.brand-desc {
+    color: #a0a0a0;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+/* 6. Социални мрежи */
+.social-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-item i {
+    width: 32px;
+    height: 32px;
+    background-color: #333; /* Кръгче зад иконката */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--color-primary);
+    transition: 0.3s;
+}
+
+.social-item:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.social-item:hover i {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* 7. Линкове */
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+    padding-left: 5px;
+}
+
+/* 8. Контакти */
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: #bbb;
+}
+
+.contact-item i {
+    color: var(--color-primary);
+    margin-top: 4px;
+}
+
+/* ... останалият ти CSS нагоре (т. 1 до 9) остава същият ... */
+
+/* 9. Най-долна лента */
+.footer-bottom {
+    background-color: #111;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #333;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* --- АДАПТИВНОСТ (Таблети и Обърнати телефони: 601px - 900px) --- */
+@media (max-width: 900px) {
+    .footer-container {
+        /* Променяме мрежата: първо имаме една широка колона за логото, после 2 колони за останалите */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 30px; /* Увеличаваме малко разстоянието между елементите */
+        padding: 0 30px 40px 30px; /* Даваме въздух отстрани */
+    }
+
+    /* Накарваме първата колона (логото) да заеме целия ред (и двете колонки) */
+    .footer-col:first-child {
+        grid-column: 1 / -1; 
+        text-align: center; /* Центрираме съдържанието */
+        margin-bottom: 20px;
+    }
+
+    /* Центрираме самото лого */
+    .footer-logo img {
+        margin: 0 auto 15px auto;
+        display: block;
+    }
+
+    /* Центрираме и текста под логото, за да е симетрично */
+    .brand-desc {
+        max-width: 500px; /* Да не става прекалено разтеглен на цял екран */
+        margin: 0 auto;
+    }
+    
+    /* За да не се лепят нещата за левия ръб, ги центрираме в самите колони */
+    .footer-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Центрира заглавията и списъците */
+        text-align: center;
+    }
+    
+    /* Оправяме разположението на контактите и соц. мрежи, тъй като центрираме всичко */
+    .social-item, .contact-item {
+        justify-content: center; 
+    }
+}
+
+/* --- АДАПТИВНОСТ (Телефони: под 600px) --- */
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* 1 колона на телефон */
+        text-align: center;
+        padding: 0 20px 40px 20px;
+    }
+
+    .footer-col:first-child {
+        grid-column: auto; /* Връщаме нормалното поведение */
+    }
+
+    .footer-logo img {
+        margin: 0 auto 15px auto;
+    }
+
+    .footer-col {
+        align-items: center; /* Държи всичко центрирано */
+    }
+
+    .footer-col h3 {
+        border-bottom: none;
+    }
+    
+    .social-links-list, .contact-item {
+        justify-content: center;
+        align-items: center;
+    }
+}

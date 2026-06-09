@@ -1,0 +1,413 @@
+/* =========================================
+   СТРАНИЦА "КОНТАКТИ" - ИЗЧИСТЕН И ЛУКСОЗЕН ДИЗАЙН
+   ========================================= */
+
+html { scroll-behavior: smooth; }
+
+.contacts-page {
+    padding-top: 20px; 
+    padding-bottom: 60px; 
+}
+
+/* --- Заглавна част --- */
+.contacts-header {
+    padding: 60px 20px 40px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contacts-header .subtitle {
+    display: inline-block;
+    color: var(--color-primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    background: rgba(0, 139, 139, 0.08);
+    padding: 8px 20px;
+    border-radius: 30px;
+}
+
+.contacts-header h1 {
+    font-family: var(--font-heading);
+    font-size: 3.8rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.contacts-header p {
+    font-size: 1.15rem;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.header-line {
+    width: 80px;
+    height: 4px;
+    background: var(--color-accent);
+    margin: 30px auto 0 auto;
+    border-radius: 4px;
+}
+
+/* --- Основен Контейнер (Grid) --- */
+.contacts-wrapper {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 20px 20px 80px 20px;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* Формата е малко по-широка */
+    gap: 50px;
+    align-items: flex-start; /* Нарежда ги отгоре, но JS/CSS ще ги изравни визуално */
+}
+
+/* =========================================
+   ЛЯВА ЧАСТ: ФОРМА
+   ========================================= */
+.form-card {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.form-card h3 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.form-desc {
+    color: #64748b;
+    margin-bottom: 35px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.modern-contact-form .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.modern-contact-form .input-group {
+    margin-bottom: 25px;
+}
+
+.modern-contact-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.modern-contact-form label span {
+    color: #e74c3c;
+}
+
+.modern-contact-form input, 
+.modern-contact-form textarea {
+    width: 100%;
+    padding: 18px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #f8fafc;
+    color: #1e293b;
+    transition: all 0.3s ease;
+}
+
+.modern-contact-form textarea {
+    resize: vertical;
+    min-height: 160px;
+}
+
+.modern-contact-form input:hover, 
+.modern-contact-form textarea:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+.modern-contact-form input:focus, 
+.modern-contact-form textarea:focus {
+    background: #ffffff;
+    border-color: var(--color-primary);
+    outline: none;
+    color: var(--color-secondary);
+    box-shadow: 0 0 0 4px rgba(0, 139, 139, 0.15);
+}
+
+.modern-contact-form input::placeholder, 
+.modern-contact-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* ГОЛЕМИЯТ ПЛЪТЕН БУТОН */
+.btn-send-modern {
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    width: 100%; /* Правим го на цяла ширина, изглежда по-стабилно */
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 25px rgba(0, 139, 139, 0.25);
+    margin-top: 15px;
+}
+
+.btn-send-modern:hover {
+    background: #007777; /* Малко по-тъмен нюанс при ховър */
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 139, 139, 0.4);
+}
+
+.btn-send-modern i {
+    transition: 0.3s ease;
+}
+
+.btn-send-modern:hover i {
+    transform: translateX(5px) scale(1.1);
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.fa-spin {
+  animation: spin 1s infinite linear;
+}
+/* Съобщения */
+.contact-msg { padding: 18px 20px; border-radius: 12px; margin-bottom: 25px; font-weight: 600; text-align: center; }
+.contact-msg.success { background: #ecfdf5; color: #166534; border: 1px solid #d1fae5; }
+.contact-msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fee2e2; }
+
+
+/* =========================================
+   ДЯСНА ЧАСТ: ИНФО КАРТИ
+   ========================================= */
+.contacts-info-section {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Заема цялата височина на колоната в grid-а */
+    justify-content: space-evenly; /* ПЕРФЕКТНОТО ИЗРАВНЯВАНЕ: Центрира и разпределя равномерно разстоянията */
+}
+
+.info-card {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border: 1px solid #f1f5f9;
+    border-left: 5px solid transparent; /* Подготовка за ховър ефекта */
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 0; /* Махаме margin-bottom, space-evenly го управлява */
+}
+
+/* ЯКИЯТ ХОВЪР ЕФЕКТ */
+.info-card:hover {
+    transform: translateX(10px) translateY(-5px); /* Плъзга се леко нагоре и надясно */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-left: 5px solid var(--color-primary); /* Появява се цветна лента */
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    background: #f1f5f9;
+    color: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.info-card:hover .icon-circle {
+    background: var(--color-primary);
+    color: #fff;
+    transform: rotate(15deg) scale(1.1); /* Иконката реагира на ховъра */
+    box-shadow: 0 10px 20px rgba(0, 139, 139, 0.2);
+}
+
+.info-text h4 {
+    margin: 0 0 6px 0;
+    font-size: 1.2rem;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.info-text p, .info-text a {
+    margin: 0 0 6px 0;
+    color: #475569;
+    font-size: 1.05rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.info-text a:hover {
+    color: var(--color-primary);
+}
+
+/* Социални мрежи (Остава с лилав градиент за контраст) */
+.socials-card {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, #8352d1 100%);
+    padding: 30px;
+    border-radius: 20px;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(147, 112, 219, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+    margin-top: 0; /* Махаме margin-top, space-evenly го управлява */
+}
+
+.socials-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Декоративни кръгове в соц. картата */
+.socials-card::before {
+    content: ''; position: absolute; top: -30px; left: -30px;
+    width: 120px; height: 120px; background: rgba(255,255,255,0.1); border-radius: 50%;
+}
+
+.socials-card h4 {
+    margin: 0 0 20px 0; /* Увеличаваме разстоянието до иконките */
+    font-size: 1.3rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+}
+
+.social-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Повече разстояние между тях */
+    position: relative;
+    z-index: 2;
+}
+
+.social-btn {
+    width: 55px;
+    height: 55px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.social-btn:hover {
+    background: #fff;
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+/* Специфични цветове за иконките при ховър */
+.social-btn.facebook:hover { color: #1877F2; }
+.social-btn.instagram:hover { color: #E4405F; }
+.social-btn.tiktok:hover { color: #000000; }
+
+
+/* =========================================
+   КАРТА
+   ========================================= */
+.map-section {
+    padding: 0 20px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.map-wrapper {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.05);
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 450px;
+    border: none;
+    border-radius: 20px; 
+    display: block; 
+}
+
+/* =========================================
+   АДАПТИВНОСТ
+   ========================================= */
+@media (max-width: 1024px) {
+    .contacts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contacts-info-section {
+        order: -1; /* Инфото отива над формата на мобилни устройства */
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto; /* Махаме height: 100% за мобилни */
+        justify-content: space-between; /* Сменяме space-evenly на space-between за по-добро разпределение по хоризонтала */
+        gap: 20px; /* Добавяме gap, за да осигурим отстояния на мобилни */
+    }
+    
+    .info-card {
+        flex: 1 1 calc(50% - 15px); /* По две на ред */
+    }
+    
+    .socials-card {
+        flex: 1 1 100%; /* На цял ред */
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .contacts-header h1 { font-size: 2.8rem; }
+    
+    .form-card { padding: 40px 25px; }
+    
+    .modern-contact-form .input-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .info-card {
+        flex: 1 1 100%; /* Всичко става 1 колона на малки телефони */
+    }
+    
+    .map-wrapper iframe { height: 350px; }
+}
